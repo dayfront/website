@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dayfront — voice-first front desk for small dental practices</title>
-<meta name="description" content="Dayfront is the voice-first front desk for small dental practices. Say or type the work, check the card, confirm. Now piloting with invited practices.">
+<meta name="description" content="Dayfront is the voice-first front desk for small dental practices. Say or type the work, check the draft, confirm. Now piloting with invited practices.">
 <meta property="og:title" content="Dayfront — Speak the practice. Watch it become data.">
 <meta property="og:description" content="Voice-first front-desk software for dental practices with 1–3 chairs. The AI drafts, a person confirms, and it keeps working with the AI off. Now piloting with invited practices.">
 <meta property="og:type" content="website">
@@ -16,6 +16,7 @@
 <meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://dayfront.si/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
@@ -87,20 +88,20 @@
     <div class="container hero-copy">
       <p class="pill rise"><span class="pill-dot" aria-hidden="true"></span>Now piloting with invited practices</p>
       <h1 id="hero-title" class="rise">Speak the practice. <span class="h1-line">Watch it become data.</span></h1>
-      <p class="hero-sub rise">Voice-first front-desk software for small dental practices: say or type the work, check what Dayfront drafts, and confirm.</p>
+      <p class="hero-sub rise">Voice-first front-desk software for small dental practices: say or type the work, check the draft, and confirm.</p>
       <div class="hero-actions rise">
         <a class="btn btn-primary btn-lg" href="mailto:pilot@dayfront.si?subject=Dayfront%20pilot&amp;body=Practice%20name%3A%0D%0ACity%20and%20state%3A%0D%0AChairs%3A%0D%0AWho%20works%20the%20front%20desk%3A%0D%0AWhat%20we%20need%20most%3A%0D%0A">Join the pilot<span class="visually-hidden"> (opens your email app)</span></a>
         <a class="btn btn-quiet btn-lg" href="#how">See how it works<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <ul class="proof rise">
+      <ul class="proof rise" role="list">
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>The AI drafts, a person confirms</li>
         <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keeps working with the AI off</li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Card numbers never by voice</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Card numbers never taken by voice</li>
       </ul>
     </div>
 
     <figure class="container hero-figure rise-late">
-      <div class="stage" role="img" aria-label="Illustration: in Dayfront’s chat, a spoken request drafts a booking for Maya Chen, a cleaning on Tuesday at 9:30, waiting for a person to confirm, next to the Today board. All names are made up.">
+      <div class="stage" role="img" aria-label="Illustration: in Dayfront’s chat, a spoken request drafts a booking for Maya Chen, a cleaning tomorrow, Tuesday, at 9:30, waiting for a person to confirm, next to Monday’s Today board.">
 
         <div class="ill ill-chat" aria-hidden="true">
           <div class="chat-head">
@@ -124,9 +125,10 @@
                 <span class="chip chip-ready"><svg class="icon"><use href="#i-check"/></svg>Ready</span>
               </div>
               <dl class="ac-fields">
-                <div><dt>Patient</dt><dd>Maya Chen</dd><dd class="src-cell"><span class="src">heard</span></dd></div>
-                <div><dt>Visit</dt><dd>Cleaning, 60 min</dd><dd class="src-cell"><span class="src">heard</span></dd></div>
-                <div><dt>When</dt><dd>Tue, <span class="num">9:30–10:30 AM</span></dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>Patient</dt><dd>Maya Chen <span class="ac-sub">· DOB <span class="num">05/19/1990</span></span></dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>Visit</dt><dd>Cleaning</dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>When</dt><dd>Tue Dec 8, <span class="num">9:30–10:30 AM</span></dd><dd class="src-cell"><span class="src src-inferred">inferred</span></dd></div>
+                <div><dt>Length</dt><dd>60 min</dd><dd class="src-cell"><span class="src src-computed">computed</span></dd></div>
                 <div><dt>Chair</dt><dd>Op 2 with Jen Park, RDH</dd><dd class="src-cell"><span class="src src-computed">computed</span></dd></div>
               </dl>
               <p class="ac-check"><svg class="icon"><use href="#i-check"/></svg>Opening checked: Op 2 is free</p>
@@ -146,8 +148,9 @@
 
         <div class="ill ill-board" aria-hidden="true">
           <div class="board-head">
-            <span class="board-title">Today · Tue</span>
-            <span class="chip chip-live"><span class="dot dot-live"></span>Live</span>
+            <span class="board-title">Today</span>
+            <span class="board-date">Mon, Dec 7</span>
+            <span class="chip chip-live"><span class="dot dot-live"></span>Live · 10:41 AM</span>
           </div>
           <div class="kpis">
             <div class="kpi">
@@ -177,12 +180,12 @@
               <span class="status status-done"><svg class="icon"><use href="#i-check"/></svg>Completed</span>
             </li>
             <li class="appt is-chair">
-              <span class="appt-time">9:00</span>
-              <span class="appt-main"><span class="appt-name">Leila Haddad</span><span class="appt-visit">Exam</span></span>
-              <span class="status status-chair"><span class="dot"></span>In chair</span>
+              <span class="appt-time">10:00</span>
+              <span class="appt-main"><span class="appt-name">Leila Haddad</span><span class="appt-visit">Emergency exam</span></span>
+              <span class="appt-side"><span class="status status-chair"><span class="dot"></span>In chair</span><span class="appt-progress">41/60 min</span></span>
             </li>
             <li class="appt">
-              <span class="appt-time">10:00</span>
+              <span class="appt-time">11:00</span>
               <span class="appt-main"><span class="appt-name">Olivia Brennan <span class="alert-tag"><svg class="icon"><use href="#i-alert"/></svg>Allergy</span></span><span class="appt-visit">New patient exam</span></span>
               <span class="status status-in"><span class="dot"></span>Checked in</span>
             </li>
@@ -210,10 +213,10 @@
         <h2 id="problem-title">When the front desk is you, between patients.</h2>
         <p class="lead">In a practice with one to three chairs, the front-desk work doesn’t shrink with the team. It lands on whoever is free, and that’s often you.</p>
       </div>
-      <ul class="pain-list">
+      <ul class="pain-list" role="list">
         <li class="pain">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
-          <p><strong>The phone and the schedule.</strong> Calls come in while you’re with a patient. Tomorrow still has unconfirmed visits. A cancellation leaves a chair empty.</p>
+          <p><strong>The phone and the schedule.</strong> A caller waits while you hunt for an opening. Tomorrow still has unconfirmed visits. A cancellation leaves a chair empty.</p>
         </li>
         <li class="pain">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-coin"/></svg></span>
@@ -221,7 +224,7 @@
         </li>
         <li class="pain">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
-          <p><strong>Intake.</strong> New-patient details get typed in twice, and an allergy is easy to miss.</p>
+          <p><strong>Intake.</strong> New-patient forms come back with gaps, it’s hard to tell what’s still missing, and an allergy is easy to miss.</p>
         </li>
         <li class="pain">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sunset"/></svg></span>
@@ -240,10 +243,10 @@
       <div class="section-head center">
         <p class="eyebrow">How it works</p>
         <h2 id="how-title">Speak it. Confirm it. See it on the board.</h2>
-        <p class="lead">Dayfront has three ways in: Chat, Boards and Forms. They all work on the same records, so nothing falls out of sync.</p>
+        <p class="lead">Dayfront is designed around three ways in: Chat, Boards and Forms. All three work on the same records, so nothing falls out of sync.</p>
       </div>
 
-      <ol class="steps">
+      <ol class="steps" role="list">
         <li class="step">
           <div class="step-visual" aria-hidden="true">
             <div class="mini-composer">
@@ -263,8 +266,8 @@
             </div>
           </div>
           <span class="step-num" aria-hidden="true">02</span>
-          <h3>Check the card.</h3>
-          <p>Dayfront drafts an action card that shows exactly what will change, and which of your words each value came from. Missing a date of birth? It asks instead of guessing. Two patients with the same name? It makes you pick.</p>
+          <h3>Check the draft.</h3>
+          <p>The AI drafts an action card, Dayfront checks it, and the card shows exactly what will change and where each value came from: your words, your practice’s settings, or your own edit. Missing a date of birth? It asks instead of guessing. Two patients with the same name? It makes you pick.</p>
         </li>
         <li class="step">
           <div class="step-visual" aria-hidden="true">
@@ -276,27 +279,36 @@
           </div>
           <span class="step-num" aria-hidden="true">03</span>
           <h3>Confirm.</h3>
-          <p>Click Confirm, fix a value in place, open the full form, or discard the draft. Once you confirm, it’s on the schedule and the Today board with your name on it, no refresh needed.</p>
+          <p>Click Confirm, fix a value in place, open the full form, or discard the draft. Once you confirm, it’s on the schedule, no refresh needed, and the record shows who confirmed it.</p>
         </li>
       </ol>
 
       <div class="try">
         <p class="try-label" id="try-label">Try saying</p>
-        <ul class="try-chips" aria-labelledby="try-label">
+        <ul class="try-chips" role="list" aria-labelledby="try-label">
           <li>“Who owes over $500?”</li>
           <li>“Add a penicillin allergy for Olivia Brennan.”</li>
           <li>“Put Rafael Moreno on the ASAP list for mornings.”</li>
-          <li>“Check out Samuel Osei and collect $85 on the reader.”</li>
+          <li>“Check out Leila Haddad and collect $85 on the reader.”</li>
           <li>“How’s today looking?”</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="section section-alt section-covers" id="covers" aria-labelledby="covers-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What it covers</p>
+        <h2 id="covers-title">From the first call to the closed day.</h2>
+        <p class="lead">The front-desk work of a small practice, and the money that goes with it, in one set of records.</p>
+      </div>
 
       <div class="covers">
-        <h3 class="sub-title">From the first call to the closed day</h3>
-        <ul class="covers-list">
+        <ul class="covers-list" role="list">
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Booking, moving and cancelling, plus ASAP, unscheduled and recare-due lists</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Confirmations and reminders by text and email, on a plan you set. Patients can confirm by replying C to the text.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>New patients and intake, entered once, with allergies and alerts up front</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>New-patient intake, entered from the paper form or an interview, with what’s missing flagged and allergies and alerts shown at check-in</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Check-in, seating and checkout, with the visit’s charges</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Card payments on a reader at the desk or by payment link, plus cash and checks</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Insurance payments and write-offs, recorded by hand</span></li>
@@ -309,13 +321,13 @@
       <div class="boards">
         <div class="boards-head">
           <h3 class="sub-title">Boards show the day at a glance</h3>
-          <p>Boards are live views of your records. They never keep a separate copy, and every change goes through a card or a form.</p>
+          <p>Boards are live views of your records. They never keep a separate copy, and every change your team makes goes through a card or a form.</p>
         </div>
         <dl class="board-grid">
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>Today</dt><dd>chairs, money, and anything that needs attention</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>Schedule</dt><dd>every chair, by day or week</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>Patients</dt><dd>details, alerts and intake status</dd></div>
-          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>Ledger</dt><dd>every charge and payment, with a running balance</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>Ledger</dt><dd>every charge, payment and refund posted, with totals that match the day sheet</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-inbox"/></svg></span>Inbox</dt><dd>patient replies, waiting for a person</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>AR</dt><dd>who owes, who’s in credit, and for how long</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>Close</dt><dd>the day’s totals, open issues and the lock</dd></div>
@@ -337,7 +349,7 @@
           <div class="mf-grid">
             <span class="mf-field"><span class="mf-label">Patient</span><span class="mf-input">Maya Chen</span></span>
             <span class="mf-field"><span class="mf-label">Visit</span><span class="mf-input">Cleaning, 60 min</span></span>
-            <span class="mf-field"><span class="mf-label">When</span><span class="mf-input"><span>Tue, <span class="num">9:30–10:30 AM</span></span></span></span>
+            <span class="mf-field"><span class="mf-label">When</span><span class="mf-input"><span>Tue Dec 8, <span class="num">9:30–10:30 AM</span></span></span></span>
             <span class="mf-field"><span class="mf-label">Chair</span><span class="mf-input">Op 2 with Jen Park, RDH</span></span>
           </div>
           <div class="mf-foot">
@@ -350,19 +362,19 @@
     </div>
   </section>
 
-  <section class="section section-alt section-why" id="why" aria-labelledby="why-title">
+  <section class="section section-why" id="why" aria-labelledby="why-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Why Dayfront</p>
         <h2 id="why-title">Strict where it matters.</h2>
         <p class="lead">Dayfront is easy to talk to and strict about what it saves.</p>
       </div>
-      <ul class="bento">
+      <ul class="bento" role="list">
         <li class="card card-wide">
           <div class="card-body">
             <span class="icon-tile icon-tile-accent" aria-hidden="true"><svg class="icon"><use href="#i-user-check"/></svg></span>
             <h3>The AI drafts. A person confirms.</h3>
-            <p>The AI can only propose changes. Dayfront checks each one against your schedule, your rules and who is allowed to do what, then waits for someone to click Confirm. Saying “confirm” out loud doesn’t count. Every change carries the name of the person who confirmed it.</p>
+            <p>The AI can only propose. Dayfront checks each change against your schedule, your rules and who may do what, then waits for a person to click Confirm. Saying “confirm” out loud doesn’t count. Every change carries a name: the person who confirmed it, or the rule behind an automatic update, like a patient replying C.</p>
           </div>
           <div class="flow" aria-hidden="true">
             <span class="flow-step"><span class="flow-dot flow-dot-dashed"></span>Proposed by the AI</span>
@@ -375,35 +387,35 @@
         <li class="card">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-toggle"/></svg></span>
           <h3>It keeps running with the AI off.</h3>
-          <p>If the AI is slow or down, your request opens as a filled-in form. The owner can switch the AI off at any time, and every task still runs on boards and forms. A day sheet you print each morning keeps the desk going if the internet drops.</p>
+          <p>If the AI is slow or down, you get the matching form, filled in with what Dayfront already knows, or a search to find the right one. The owner can switch the AI off at any time, and every task still runs on boards and forms.</p>
         </li>
         <li class="card">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-undo"/></svg></span>
           <h3>Money that can’t be quietly changed.</h3>
-          <p>Money cards show the amount in digits next to what you said, and the balance before and after. Once posted, a charge or payment is never edited or deleted. Mistakes are fixed with a visible reversal. Refunds always need the owner and a fresh sign-in. A closed day stays closed unless the owner reopens it, and the reopening is recorded.</p>
+          <p>When money is involved, the draft shows the amount in digits next to what you said, and the balance before and after. A posted charge or payment is never edited or deleted: mistakes are fixed with a visible reversal. A closed day stays closed unless the owner reopens it.</p>
         </li>
         <li class="card">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-mic-off"/></svg></span>
-          <h3>Card numbers never go through voice.</h3>
-          <p>Dayfront never asks for or accepts card numbers. Cards go through the reader at the desk, or through a payment page from the card processor that the patient opens on their own phone. The mic switches off while a payment screen is open, and a number read out or typed by mistake is blocked and removed.</p>
+          <h3>Card numbers are never taken by voice.</h3>
+          <p>Dayfront never asks for or accepts card numbers. Cards go through the reader at the desk, or a card processor’s payment page that the patient opens on their own phone or computer. A number read out or typed by mistake is blocked and removed.</p>
         </li>
         <li class="card">
           <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
           <h3>One place for the front desk and the money.</h3>
-          <p>The schedule, patients, payments and balances share one set of records. The balance on the chart, on the statement and on the Today board is the same number, and it’s always owed, zero or credit. Ask “who owes over $500?” and the answer comes straight from your records, not from the AI’s own words.</p>
+          <p>The schedule, patients, payments and balances share one set of records, so a balance is the same number on the patient’s record, the statement and the Today board. Ask “who owes over $500?” and the answer comes from your records, not from the AI’s own words.</p>
         </li>
       </ul>
     </div>
   </section>
 
-  <section class="section section-who" id="who" aria-labelledby="who-title">
+  <section class="section section-alt section-who" id="who" aria-labelledby="who-title">
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">Who it’s for</p>
         <h2 id="who-title">For practices where the front desk is one person, or nobody.</h2>
         <p class="lead">Dayfront is built for US dental practices with one to three chairs, run by an owner-dentist.</p>
       </div>
-      <ul class="who-grid">
+      <ul class="who-grid" role="list">
         <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span><p>You own the practice, treat every patient, and cover the desk in between.</p></li>
         <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-headset"/></svg></span><p>You have one person at the front desk, part-time help, or no one.</p></li>
         <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span><p>You’re opening a new practice and setting up the front desk from scratch.</p></li>
@@ -412,35 +424,38 @@
     </div>
   </section>
 
-  <section class="section section-alt section-pilot" id="pilot" aria-labelledby="pilot-title">
+  <section class="section section-pilot" id="pilot" aria-labelledby="pilot-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">The pilot</p>
         <h2 id="pilot-title">Join the pilot. Start with made-up patients.</h2>
         <p class="lead">Dayfront is in a pilot with invited practices. Pilot practices use it early, while it’s still being built, and help decide what comes next.</p>
       </div>
-      <ol class="timeline">
+      <ol class="timeline" role="list">
         <li class="tl-step">
           <span class="tl-num" aria-hidden="true">1</span>
           <h3>Tell us about your practice.</h3>
-          <p>How your front desk runs today: who answers the phone, how you collect, and how you close the day.</p>
+          <p>How your front desk runs today: who answers the phone, how you collect and how you close the day. We also check early what your current software can export, because that decides whether your patients, appointments and balances can come over later.</p>
         </li>
         <li class="tl-step">
           <span class="tl-num" aria-hidden="true">2</span>
           <h3>Try it with made-up patients.</h3>
-          <p>We set up your own practice space, filled with realistic made-up patients, visits and balances. Your team works through everyday tasks on your own front-desk computer and tells us what’s missing or in the way. No real patient information goes in at this stage, not even a name.</p>
+          <p>We set up your own practice space, filled with realistic made-up patients, visits and balances. Your team works through scripted everyday tasks on your own front-desk computer and tells us what’s missing or in the way. Boards and forms come first; chat and voice join as they’re ready. No real patient information goes in at this stage, not even a name.</p>
         </li>
         <li class="tl-step">
           <span class="tl-num" aria-hidden="true">3</span>
-          <h3>Real patients only when everything is in place.</h3>
-          <p>Real patient records come later. They go in only once the production setup is ready and the agreements that patient data requires are signed, including a business associate agreement (BAA) for every outside service that would handle it. Dayfront is built to refuse real patient data until then, and to send it only to services covered by a BAA.</p>
+          <h3>Real patients come last.</h3>
+          <p>Real patient records go in only once the production setup is ready and the required agreements are signed, including a business associate agreement (BAA) with every outside service that would handle patient data. Dayfront is built to refuse real patient data until then, and to send it only to services covered by a BAA. That is also why chat and voice switch on later for real patients.</p>
         </li>
       </ol>
       <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span>Each practice has its own separate space in Dayfront. Records never cross between practices.</span></p>
+      <div class="pilot-cta">
+        <a class="btn btn-primary btn-lg" href="mailto:pilot@dayfront.si?subject=Dayfront%20pilot&amp;body=Practice%20name%3A%0D%0ACity%20and%20state%3A%0D%0AChairs%3A%0D%0AWho%20works%20the%20front%20desk%3A%0D%0AWhat%20we%20need%20most%3A%0D%0A">Join the pilot<span class="visually-hidden"> (opens your email app)</span></a>
+      </div>
     </div>
   </section>
 
-  <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+  <section class="section section-alt section-faq" id="faq" aria-labelledby="faq-title">
     <div class="container split">
       <div class="split-head">
         <p class="eyebrow">FAQ</p>
@@ -448,24 +463,28 @@
       </div>
       <div class="faq-list">
         <details class="faq">
-          <summary>Do we have to talk to it?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <summary><span class="faq-q">Do we have to talk to it?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
           <p>No, voice is optional. Anything you can say, you can type, every task also has a form, and the whole app works by keyboard. Voice can be turned off for anyone who’d rather not use it.</p>
         </details>
         <details class="faq">
-          <summary>Is it listening all the time?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <p>No. Dayfront only hears you while you hold the mic button. There’s no wake word, it doesn’t record patients or phone calls, and it never reads patient details aloud. By default, the audio is deleted as soon as the text is final.</p>
+          <summary><span class="faq-q">Is it listening all the time?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+          <p>No. Dayfront only hears you while you hold the mic button. There’s no wake word, it doesn’t record patients or phone calls, and it never reads patient details aloud. The mic also switches off whenever a payment screen is open. By default, the audio is deleted as soon as the text is final.</p>
         </details>
         <details class="faq">
-          <summary>Can the AI change our records on its own?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <p>No, it can only propose. A person on your team confirms every change, and Dayfront records who it was. Answers about patients and money come straight from your records, and a patient’s email or text reply is never used to draft a change.</p>
+          <summary><span class="faq-q">Can the AI change our records on its own?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+          <p>No, it can only propose. A person on your team confirms every change the AI proposes, and Dayfront records who it was. Answers about patients and money come straight from your records, and a patient’s email or text reply is never used to draft a change.</p>
         </details>
         <details class="faq">
-          <summary>What if the AI or the internet goes down?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <p>Without the AI, Dayfront still runs every task through boards and forms. For an internet outage, print the morning day sheet. It lists the day’s schedule with phone numbers, alerts and balances, plus pages to log what happens so it can be entered later.</p>
+          <summary><span class="faq-q">What if the AI or the internet goes down?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+          <p>Without the AI, Dayfront still runs every task through boards and forms. In case the internet drops, print the day sheet Dayfront offers each morning: it lists the day’s schedule with phone numbers, alerts and balances, plus pages to log what happens so it can be entered later.</p>
         </details>
         <details class="faq">
-          <summary>What doesn’t Dayfront do yet?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
-          <p>It runs the front desk and the money. Clinical charting and X-rays stay in the software you use now, and Dayfront doesn’t connect to it: your team charts there as usual and enters the visit’s charges in Dayfront at checkout. It doesn’t send insurance claims or check eligibility (insurance payments are recorded by hand). It doesn’t offer online booking or forms for patients, and it doesn’t answer the phone. It runs in a web browser on your front-desk computer, in English, for one location per practice.</p>
+          <summary><span class="faq-q">How are money mistakes and refunds handled?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+          <p>A posted charge or payment is never edited or deleted. A mistake is fixed with a reversal that stays visible on the ledger. Every refund needs the owner and a fresh sign-in, and goes back to the original payment method. A closed day stays closed unless the owner reopens it, and the reopening is recorded.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="faq-q">What doesn’t Dayfront do?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></span></summary>
+          <p>It runs the front desk and the money. Clinical charting, X-rays and prescriptions stay in your clinical charting software, and Dayfront doesn’t connect to it: your team charts there as usual and enters the visit’s charges in Dayfront at checkout. New patients still need a basic chart there, and allergies and alerts are recorded there too; Dayfront lists each of these hand-offs as a task so none is missed. It doesn’t send insurance claims or check eligibility (insurance payments are recorded by hand). It doesn’t offer online booking or forms for patients, and it doesn’t answer the phone. It runs in a web browser on your front-desk computer, in English, for one location per practice.</p>
         </details>
       </div>
     </div>
@@ -489,7 +508,7 @@
 <footer class="site-footer">
   <div class="container footer-inner">
     <p class="footer-brand"><svg class="mark mark-sm" aria-hidden="true"><use href="#mark"/></svg><span>© 2026 Dayfront · Now piloting with invited practices</span></p>
-    <p class="footer-meta">Product illustrations use made-up patients. · <a href="mailto:pilot@dayfront.si">pilot@dayfront.si</a></p>
+    <p class="footer-meta"><span>Product illustrations use made-up patients.</span> <a href="mailto:pilot@dayfront.si">pilot@dayfront.si</a></p>
   </div>
 </footer>
 </body>

@@ -71,6 +71,7 @@
 
   --amber: #8D5400;
   --amber-soft: rgba(141, 84, 0, .10);
+  --amber-dash: rgba(141, 84, 0, .6);
   --blue: #1452A9;
   --blue-soft: rgba(20, 82, 169, .09);
   --blue-chip: rgba(20, 82, 169, .10);
@@ -97,7 +98,6 @@
   --sh-lift: 0 0 0 1px rgba(17, 24, 28, .08), 0 2px 6px rgba(17, 24, 28, .06), 0 10px 24px -6px rgba(17, 24, 28, .14);
   --sh-chip: inset 0 0 0 1px rgba(17, 24, 28, .08), 0 1px 2px rgba(17, 24, 28, .04);
   --sh-card: 0 0 0 1px rgba(17, 24, 28, .07), 0 1px 2px rgba(17, 24, 28, .04), 0 12px 32px -14px rgba(17, 24, 28, .12);
-  --sh-card-hover: 0 0 0 1px rgba(17, 24, 28, .10), 0 2px 6px rgba(17, 24, 28, .06), 0 22px 44px -18px rgba(17, 24, 28, .20);
   --sh-primary: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(17, 24, 28, .16), 0 8px 20px -8px rgba(14, 111, 104, .32);
   --sh-primary-sm: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(17, 24, 28, .16);
   --sh-quiet: inset 0 0 0 1px rgba(17, 24, 28, .12), 0 1px 2px rgba(17, 24, 28, .04);
@@ -139,6 +139,7 @@
 
     --amber: #F5B454;
     --amber-soft: rgba(245, 180, 84, .12);
+    --amber-dash: rgba(245, 180, 84, .6);
     --blue: #8AB4F8;
     --blue-soft: rgba(138, 180, 248, .12);
     --blue-chip: rgba(138, 180, 248, .14);
@@ -165,7 +166,6 @@
     --sh-lift: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 1px rgba(255, 255, 255, .04), 0 2px 6px rgba(0, 0, 0, .3), 0 10px 24px -6px rgba(0, 0, 0, .55);
     --sh-chip: inset 0 1px 0 rgba(255, 255, 255, .06);
     --sh-card: inset 0 1px 0 rgba(255, 255, 255, .05), 0 0 0 1px rgba(255, 255, 255, .05), 0 12px 32px -14px rgba(0, 0, 0, .55);
-    --sh-card-hover: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(255, 255, 255, .09), 0 22px 44px -18px rgba(0, 0, 0, .7);
     --sh-primary: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .4), 0 8px 20px -8px rgba(94, 234, 212, .35);
     --sh-primary-sm: inset 0 1px 0 rgba(255, 255, 255, .35), 0 1px 2px rgba(0, 0, 0, .4);
     --sh-quiet: inset 0 0 0 1px rgba(255, 255, 255, .12);
@@ -190,6 +190,8 @@ html {
 body {
   margin: 0;
   min-width: 320px;
+  /* hidden first, for browsers without clip (Safari before 16) */
+  overflow-x: hidden;
   overflow-x: clip;
   background: var(--page);
   color: var(--text-1);
@@ -432,6 +434,14 @@ main:focus {
   margin-left: auto;
 }
 
+/* Phones: three links fit on one row, so the header stays short */
+@media (max-width: 29.99em) {
+  .site-nav li:nth-child(2),
+  .site-nav li:nth-child(3) {
+    display: none;
+  }
+}
+
 @media (min-width: 60em) {
   html {
     scroll-padding-top: 88px;
@@ -473,9 +483,18 @@ main:focus {
 .hero {
   position: relative;
   isolation: isolate;
+  /* hidden first, for browsers without clip; nothing inside the hero is sticky */
+  overflow: hidden;
   overflow: clip;
-  padding-top: clamp(56px, 8vw, 104px);
-  padding-bottom: clamp(72px, 9vw, 120px);
+  padding-top: clamp(40px, 5.5vw, 80px);
+  padding-bottom: clamp(64px, 8vw, 104px);
+}
+
+/* Short desktop screens (1280x720, 1366x768): bring the product visual up into the first screen */
+@media (min-width: 60em) and (max-height: 820px) {
+  .hero {
+    padding-top: 40px;
+  }
 }
 
 .hero::before {
@@ -538,9 +557,9 @@ main:focus {
 }
 
 h1 {
-  margin-top: 28px;
+  margin-top: 22px;
   max-width: 16ch;
-  font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.75rem);
+  font-size: clamp(2.25rem, 1.1rem + 4.2vw, 4.5rem);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -.045em;
@@ -558,7 +577,7 @@ h1 {
 }
 
 .hero-sub {
-  margin-top: 24px;
+  margin-top: 20px;
   max-width: 38rem;
   color: var(--text-2);
   font-size: clamp(1.125rem, 1.02rem + .45vw, 1.3125rem);
@@ -571,7 +590,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin-top: 36px;
+  margin-top: 30px;
 }
 
 .proof {
@@ -579,7 +598,7 @@ h1 {
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px 28px;
-  margin-top: 30px;
+  margin-top: 24px;
   color: var(--text-2);
   font-size: .9375rem;
 }
@@ -598,7 +617,7 @@ h1 {
 }
 
 .hero-figure {
-  margin-top: clamp(56px, 7vw, 88px);
+  margin-top: clamp(40px, 5vw, 64px);
 }
 
 .figure-caption {
@@ -858,6 +877,11 @@ h1 {
   line-height: 18px;
 }
 
+/* A time range never breaks before "AM" */
+.ac-fields .num {
+  white-space: nowrap;
+}
+
 .src {
   display: inline-flex;
   align-items: center;
@@ -877,6 +901,19 @@ h1 {
 .src-computed {
   background: var(--o-04);
   box-shadow: inset 0 0 0 1px var(--o-10);
+}
+
+/* As in the product: an inferred value has a dashed amber mark, not only another word */
+.src-inferred {
+  background: transparent;
+  border: 1px dashed var(--amber-dash);
+  color: var(--amber);
+}
+
+.ac-sub {
+  color: var(--text-3);
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .ac-check {
@@ -1017,6 +1054,12 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -.01em;
+}
+
+.board-date {
+  color: var(--text-3);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .board-head .chip-live {
@@ -1192,12 +1235,29 @@ h1 {
   color: var(--text-2);
 }
 
+/* Visit progress, as on the product's Today board: 41 of 60 minutes */
 .appt.is-chair::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
-  width: 70%;
+  width: 68%;
   background: var(--accent-progress);
+}
+
+.appt-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.appt-progress {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .appt > * {
@@ -1342,10 +1402,12 @@ h1 {
 
 /* ---------- Sections ---------- */
 .section {
+  --section-bg: var(--page);
   padding-block: clamp(80px, 10vw, 136px);
 }
 
 .section-alt {
+  --section-bg: var(--page-alt);
   border-block: 1px solid var(--hairline);
   background: var(--page-alt);
 }
@@ -1527,8 +1589,8 @@ h2 {
   gap: 10px;
   width: 100%;
   max-width: 330px;
-  height: 52px;
-  padding: 0 14px 0 8px;
+  min-height: 52px;
+  padding: 8px 14px 8px 8px;
   border-radius: 16px;
   background: var(--floating);
   box-shadow: var(--sh-lift);
@@ -1554,11 +1616,10 @@ h2 {
 
 .mini-transcript {
   min-width: 0;
-  overflow: hidden;
   color: var(--text-1);
   font-size: 13.5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.35;
+  text-wrap: balance;
 }
 
 .mini-fields {
@@ -1682,15 +1743,16 @@ h2 {
   max-width: 980px;
 }
 
+/* Quoted examples, not buttons: no fill or shadow that would make them look clickable */
 .try-chips li {
   padding: 8px 16px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  background: var(--card);
-  box-shadow: var(--sh-quiet);
-  color: var(--text-1);
+  border: 1px dashed var(--o-14);
+  border-radius: 14px;
+  background: var(--well);
+  color: var(--text-2);
   font-size: .9375rem;
   line-height: 1.45;
+  text-wrap: balance;
 }
 
 .sub-title {
@@ -1702,7 +1764,7 @@ h2 {
 }
 
 .covers {
-  margin-top: clamp(72px, 9vw, 112px);
+  margin-top: 52px;
   padding: clamp(24px, 4.5vw, 52px);
   border: 1px solid transparent;
   border-radius: 26px;
@@ -1714,7 +1776,6 @@ h2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px 36px;
-  margin-top: 28px;
 }
 
 .covers-list li {
@@ -1809,6 +1870,39 @@ h2 {
   width: 20px;
   height: 20px;
   color: var(--text-3);
+}
+
+/* Phones: each board is a compact row, icon beside its name */
+@media (max-width: 33.99em) {
+  .board-grid {
+    gap: 10px;
+  }
+
+  .board-item {
+    padding: 14px 16px;
+    border-radius: 16px;
+  }
+
+  .board-item dt {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .board-item .icon-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .board-item .icon-tile .icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .board-item dd {
+    margin: 2px 0 0 48px;
+  }
 }
 
 @media (min-width: 34em) {
@@ -2098,6 +2192,20 @@ h2 {
   color: var(--accent);
 }
 
+/* Phones: icon beside the text, so each card is one short row */
+@media (max-width: 35.99em) {
+  .who-grid {
+    gap: 12px;
+  }
+
+  .who-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px;
+  }
+}
+
 @media (min-width: 36em) {
   .who-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2147,7 +2255,7 @@ h2 {
   height: 41px;
   border-radius: 50%;
   background: var(--card);
-  box-shadow: inset 0 0 0 1px var(--accent-ring), 0 0 0 6px var(--page-alt);
+  box-shadow: inset 0 0 0 1px var(--accent-ring), 0 0 0 6px var(--section-bg);
   color: var(--accent);
   font-size: 1rem;
   font-weight: 600;
@@ -2169,7 +2277,7 @@ h2 {
 
 .note {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   margin-top: 56px;
   padding: 18px 22px;
@@ -2184,7 +2292,12 @@ h2 {
 .note .icon {
   width: 24px;
   height: 24px;
+  margin-top: 1px;
   color: var(--accent);
+}
+
+.pilot-cta {
+  margin-top: 40px;
 }
 
 @media (min-width: 60em) {
@@ -2213,6 +2326,14 @@ h2 {
   }
 }
 
+/* Narrow three-column range: a title may take two lines, so all three reserve them and the
+   bodies start level */
+@media (min-width: 60em) and (max-width: 63.99em) {
+  .tl-step h3 {
+    min-height: 2.5em;
+  }
+}
+
 /* ---------- FAQ ---------- */
 .faq-list {
   border-top: 1px solid var(--hairline);
@@ -2222,11 +2343,9 @@ h2 {
   border-bottom: 1px solid var(--hairline);
 }
 
+/* The summary stays a block (older Safari ignores flex on <summary>); the inner span lays out */
 .faq summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  display: block;
   padding: 22px 4px;
   border-radius: 10px;
   font-size: 1.1875rem;
@@ -2239,6 +2358,13 @@ h2 {
 
 .faq summary::-webkit-details-marker {
   display: none;
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .faq summary .icon {
@@ -2264,8 +2390,7 @@ h2 {
 
 /* ---------- Final call to action ---------- */
 .section-join {
-  padding-top: 8px;
-  padding-bottom: clamp(64px, 8vw, 104px);
+  padding-block: clamp(64px, 8vw, 104px);
 }
 
 .cta-panel {
@@ -2292,6 +2417,13 @@ h2 {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(255, 255, 255, .05), 0 24px 56px -28px rgba(14, 17, 19, .45);
   color: var(--text-1);
   text-align: center;
+}
+
+/* In dark mode the panel is close to the page, so a faint mint edge keeps it the page's focal point */
+@media (prefers-color-scheme: dark) {
+  .cta-panel {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px rgba(94, 234, 212, .16), 0 24px 56px -28px rgba(0, 0, 0, .6);
+  }
 }
 
 .cta-panel::before {
@@ -2389,6 +2521,12 @@ h2 {
   color: var(--text-1);
 }
 
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
 .footer-meta a {
   color: var(--text-1);
   text-underline-offset: 3px;
@@ -2423,8 +2561,7 @@ h2 {
     transform: rotate(90deg);
   }
 
-  .card,
-  .who-item {
+  .card {
     padding: 22px;
   }
 }
@@ -2456,31 +2593,20 @@ h2 {
   }
 
   .rise-late {
-    animation: rise .9s .22s cubic-bezier(.2, .7, .2, 1) both;
+    animation: rise .7s .12s cubic-bezier(.2, .7, .2, 1) both;
   }
 
+  /* Two pulses (4.8 s), then still: nothing moves on its own for more than 5 s (WCAG 2.2.2) */
   .pill-dot,
   .dot-live,
   .pending-dot {
-    animation: pulse 2.6s ease-in-out infinite;
+    animation: pulse 2.4s ease-in-out 2;
   }
 
   .btn,
   .site-nav a,
-  .faq summary .icon,
-  .card,
-  .step,
-  .who-item,
-  .board-item {
+  .faq summary .icon {
     transition: background-color .18s ease, box-shadow .2s ease, color .18s ease, transform .2s ease;
-  }
-
-  .card:hover,
-  .step:hover,
-  .who-item:hover,
-  .board-item:hover {
-    box-shadow: var(--sh-card-hover);
-    transform: translateY(-2px);
   }
 
   .btn:active {

@@ -12,12 +12,14 @@ asks them to join the pilot by email.
 |---|---|
 | `index.html` | The page: copy, an inline SVG icon sprite, and the hero illustration drawn in HTML/CSS (not a screenshot). |
 | `styles.css` | All styling. Graphite pro tokens (light by default, dark under `prefers-color-scheme: dark`). |
-| `fonts/` | Geist 400/500/600/700, latin subset, woff2, copied from `@fontsource/geist` 5.3.0, with its SIL Open Font License (`fonts/LICENSE`). |
+| `fonts/` | Geist 400/500/600/700, latin subset, woff2, copied from `@fontsource/geist` 5.3.0, with its SIL Open Font License (`fonts/LICENSE`). The page uses 400 to 600; browsers fetch only the weights a page uses, so the 700 file is never downloaded. |
 | `favicon.svg` | The Dayfront mark (teal in light, mint in dark). |
+| `apple-touch-icon.png` | The mark as a 180×180 PNG for Safari and the iOS home screen, which do not use the SVG. |
 
 The page has no JavaScript, makes no third-party requests (no CDNs, web fonts, analytics or
 embeds), and has no inline `style` attributes, so it runs under a strict Content-Security-Policy.
-The whole folder is about 140 KB.
+The whole folder is about 150 KB; a visitor downloads about 130 KB (the page, the stylesheet and
+three font files).
 
 ## Preview
 
@@ -30,20 +32,20 @@ python3 -m http.server 8080   # then open http://localhost:8080
 ## The contact address (PILOT_EMAIL)
 
 `pilot@dayfront.si` is a **placeholder** until the owner gives the real address. On the page it
-is used in five places:
+is used in six places:
 
-- three "Join the pilot" buttons (header, hero, final call to action), each a `mailto:` with a
-  prefilled subject ("Dayfront pilot") and body (practice name, city and state, chairs, who works
-  the front desk, what we need most);
+- four "Join the pilot" buttons (header, hero, the pilot section, final call to action), each a
+  `mailto:` with a prefilled subject ("Dayfront pilot") and body (practice name, city and state,
+  chairs, who works the front desk, what we need most);
 - the "Or write to …" line under the last button (link and visible text);
 - the footer (link and visible text).
 
-With the `PILOT_EMAIL` note at the top of `index.html`, the string occurs 9 times. To swap it,
+With the `PILOT_EMAIL` note at the top of `index.html`, the string occurs 10 times. To swap it,
 replace every occurrence (macOS `sed` shown):
 
 ```sh
 sed -i '' 's/pilot@dayfront\.si/real-address@example.com/g' index.html
-grep -o 'real-address@example.com' index.html | wc -l   # expect 9
+grep -o 'real-address@example.com' index.html | wc -l   # expect 10
 grep -c 'pilot@dayfront' index.html                     # expect 0
 ```
 
@@ -58,7 +60,19 @@ these lines when it is edited:
   trials, no self-serve sign-up, and no link to or mention of the app (app.dayfront.si is a test
   system with fictional data only).
 - Nothing outside Phase 1: one location per practice, no AI phone agent, no insurance claims or
-  eligibility, no clinical charting, no patient-facing pages, no phone app.
+  eligibility, no clinical charting, no patient-facing pages, no phone app. No roadmap wording
+  either: the FAQ asks "What doesn't Dayfront do?", not "… yet?", because later phases are only
+  proposed.
+- Chat and voice are described as Dayfront is designed. The pilot section says plainly that
+  boards and forms come first, that chat and voice join the pilot as they are ready, and that
+  with real patients they switch on later (PRD D-13 as amended by D-22, FR-CHT-079).
+- Intake is not "entered once": new patients still need a basic chart in the clinical charting
+  software, and allergies and alerts are recorded there too (FR-INT-017, D-09). The FAQ says so.
+- "Every change has a name" includes automatic updates, which name the rule that made them,
+  such as a patient's "C" reply (PP-04).
+- Illustrations follow the product's rules: dates the AI worked out are marked "inferred",
+  values from practice settings "computed", and the example booking is for tomorrow, never a
+  time that has already passed.
 - No competitor names or other companies' marks, no testimonials, logos or result statistics.
 - Every person in the copy and the illustration is invented. Phone numbers in any future visual
   use 555-0100 to 555-0199 and emails use example.com.
@@ -71,9 +85,14 @@ these lines when it is edited:
   the chat panel over the Today board from 896 px up and stacks below that.
 - WCAG 2.2 AA: one `h1`, landmarks, a skip link, visible focus rings, text contrast of at least
   4.5:1 in both themes, a text alternative on the illustration, and keyboard-operable FAQ
-  (`<details>`). Animations run only when the visitor has not asked for reduced motion.
-- Checked locally with Chromium (Playwright) and axe-core 4.13: no violations in either theme.
-  Not yet checked in Safari or Firefox.
+  (`<details>`). Lists styled without bullets carry `role="list"` so VoiceOver still announces
+  them. Animations run only when the visitor has not asked for reduced motion, and the status
+  dots pulse twice and stop (nothing moves on its own for more than 5 seconds).
+- Checked locally with Chromium (Playwright) and axe-core 4.13: no violations in either theme,
+  at 1440 and 390 px, and no horizontal scroll from 320 to 1920 px. Not yet checked in Safari
+  or Firefox (see the checklist below).
+- Review screenshots: the hero fades in over about a second, so wait before capturing, for
+  example `npx playwright screenshot --wait-for-timeout=2500 …`, or emulate reduced motion.
 
 ## Publishing (not done; the owner deploys)
 
@@ -81,12 +100,22 @@ The page is static, so any static file server works. The likely home is the Dayf
 host behind its shared Caddy: the PRD's rule V-R3 allows the marketing site on the Hetzner hosts
 because it holds no patient data. Steps when the owner decides to publish:
 
-1. Swap the contact address (above) and decide whether to add an Open Graph image
-   (`og:image`, a 1200×630 PNG), which the page does not have yet.
+1. Check the page before it goes out:
+   - Swap the contact address (above) and make sure the mailbox exists.
+   - "Now piloting with invited practices" (hero pill, footer, descriptions) must be true on
+     the day the page goes live. If no practice is in the pilot yet, use "Opening a pilot for
+     invited practices" until the first one is.
+   - Decide whether to add a share image: `<meta property="og:image"
+     content="https://dayfront.si/og.png">` (a 1200×630 PNG) with
+     `<meta name="twitter:card" content="summary_large_image">`. Without it, shared links show
+     text only.
+   - Open the page in Safari 16+ and Firefox, light and dark. Look at the FAQ chevrons, the
+     blurred sticky header and the hero grid. The FAQ question sits in an inner `.faq-q` span
+     so older Safari, which ignores flex on `<summary>`, still lines up the chevron.
 2. Point DNS for `dayfront.si` and `www.dayfront.si` at the host at the registrar (check what
    records exist today).
-3. Copy `index.html`, `styles.css`, `favicon.svg` and `fonts/` to the host, for example
-   `/srv/dayfront-site/`.
+3. Copy `index.html`, `styles.css`, `favicon.svg`, `apple-touch-icon.png` and `fonts/` to the
+   host, for example `/srv/dayfront-site/`.
 4. Add a site block. A sketch for Caddy:
 
    ```caddy
