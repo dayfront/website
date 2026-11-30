@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dayfront — voice-first front desk for small dental practices</title>
+<meta name="description" content="Dayfront is the voice-first front desk for small dental practices. Say or type the work, check the card, confirm. Now piloting with invited practices.">
+<meta property="og:title" content="Dayfront — Speak the practice. Watch it become data.">
+<meta property="og:description" content="Voice-first front-desk software for dental practices with 1–3 chairs. The AI drafts, a person confirms, and it keeps working with the AI off. Now piloting with invited practices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dayfront.si/">
+<meta property="og:site_name" content="Dayfront">
+<meta property="og:locale" content="en_US">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFCFD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1113" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://dayfront.si/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<!--
+  PILOT_EMAIL = pilot@dayfront.si
+  A placeholder. Every "Join the pilot" link and every mention of the address on this page uses it.
+  To swap it, replace every occurrence of pilot@dayfront.si in this file (see README.md).
+-->
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 24 24"><rect class="mark-bg" width="24" height="24" rx="7"/><path class="mark-bar" d="M6.5 9.5h11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11.5" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 10V6a3 3 0 0 0-5.7-1.3M9 9v2.5a3 3 0 0 0 4.6 2.5M18.5 11.5a6.5 6.5 0 0 1-.8 3.1M5.5 11.5a6.5 6.5 0 0 0 10.2 5.4M12 18v3M4 4l16 16"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.4 3.5H6.2A2.2 2.2 0 0 0 4 5.8C4.4 13.6 10.4 19.6 18.2 20a2.2 2.2 0 0 0 2.3-2.2v-2.2a1 1 0 0 0-.7-1l-3.3-1a1 1 0 0 0-1 .3l-1.4 1.5a12 12 0 0 1-5.5-5.5l1.5-1.4a1 1 0 0 0 .3-1l-1-3.3a1 1 0 0 0-1-.7z"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M14.6 9.4c-.4-.9-1.4-1.5-2.6-1.5-1.5 0-2.6.8-2.6 2s1 1.6 2.6 1.9 2.7.8 2.7 2.1-1.2 2.1-2.7 2.1c-1.3 0-2.3-.6-2.7-1.5M12 6.3v1.6M12 16.1v1.6"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v.5M8.5 11h7M8.5 15h4.5"/></symbol>
+  <symbol id="i-sunset" viewBox="0 0 24 24"><path d="M3 17.5h18M7 17.5a5 5 0 0 1 10 0M12 6.5v3M5.6 9.6l1.7 1.6M18.4 9.6l-1.7 1.6M8.5 21h7"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M17.5 7.5V6a2 2 0 0 0-2-2H6.5a3 3 0 0 0-3 3"/><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M15.5 13.75h1.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.4a2 2 0 0 1 3.4 0l7 12.1a2 2 0 0 1-1.7 3H5a2 2 0 0 1-1.7-3z"/><path d="M12 9.5v4M12 16.6v.01"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 8v4.5M12 15.8v.01"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.75"/><path d="M4.5 20.5c.9-3.7 3.8-5.75 7.5-5.75s6.6 2.05 7.5 5.75"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.75"/><path d="M3 20.5c.8-3.6 3.5-5.75 7-5.75 1.4 0 2.6.3 3.7.9M15.5 18l2 2 4-4.5"/></symbol>
+  <symbol id="i-user-minus" viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.75"/><path d="M3 20.5c.8-3.6 3.5-5.75 7-5.75 1.6 0 3 .4 4.2 1.2M16 18h5.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.75 20c.8-3.3 3.2-5.25 6.25-5.25S14.45 16.7 15.25 20M15.5 5.2a3.5 3.5 0 0 1 0 6.6M17.5 14.9c2 .6 3.3 2.4 3.75 5.1"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.5"/><path d="M18.5 19.5c0 1.1-.9 1.5-2 1.5H13"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4.25"/><path d="M11 12.5L19.5 4M16 7.5l2.5 2.5M13.5 10l2 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-calendar-plus" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3.5 13.5L6 6.4A2 2 0 0 1 7.9 5h8.2a2 2 0 0 1 1.9 1.4l2.5 7.1V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/><path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.75"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.75" y="10.5" width="14.5" height="10" rx="2.5"/><path d="M8.25 10.5V8a3.75 3.75 0 0 1 7.5 0v2.5"/></symbol>
+  <symbol id="i-doc-check" viewBox="0 0 24 24"><path d="M14 3H7.5A2.5 2.5 0 0 0 5 5.5v13A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V8z"/><path d="M14 3v5h5M9 14.5l2 2 4-4.5"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10 6.2A9.6 9.6 0 0 1 12 6c5.5 0 8.5 6 8.5 6a14.5 14.5 0 0 1-2.1 2.9M6.4 7.9C4.5 9.4 3.5 12 3.5 12s3 6 8.5 6a8.6 8.6 0 0 0 4.3-1.2M10 10.2a2.6 2.6 0 0 0 3.7 3.7M4 4l16 16"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5L20.5 8 12 12.5 3.5 8z"/><path d="M3.5 12l8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5"/></symbol>
+  <symbol id="i-toggle" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="5"/><circle cx="7.5" cy="12" r="2.5"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4.5 9.5 9 5"/><path d="M4.5 9.5H15a4.75 4.75 0 0 1 0 9.5h-4"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 8.5h8M8 12.5h8M8 16.5h5"/></symbol>
+  <symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" stroke-dasharray="2.6 3.1"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4.5 20.5V8L12 3.5 19.5 8v12.5M3 20.5h18M9.5 20.5V15h5v5.5M9 10.5h.01M15 10.5h.01"/></symbol>
+</svg>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="wordmark" href="#top"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span>Dayfront</span></a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#why">Why Dayfront</a></li>
+        <li><a href="#who">Who it’s for</a></li>
+        <li><a href="#pilot">The pilot</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm header-cta" href="mailto:pilot@dayfront.si?subject=Dayfront%20pilot&amp;body=Practice%20name%3A%0D%0ACity%20and%20state%3A%0D%0AChairs%3A%0D%0AWho%20works%20the%20front%20desk%3A%0D%0AWhat%20we%20need%20most%3A%0D%0A">Join the pilot<span class="visually-hidden"> (opens your email app)</span></a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-copy">
+      <p class="pill rise"><span class="pill-dot" aria-hidden="true"></span>Now piloting with invited practices</p>
+      <h1 id="hero-title" class="rise">Speak the practice. <span class="h1-line">Watch it become data.</span></h1>
+      <p class="hero-sub rise">Voice-first front-desk software for small dental practices: say or type the work, check what Dayfront drafts, and confirm.</p>
+      <div class="hero-actions rise">
+        <a class="btn btn-primary btn-lg" href="mailto:pilot@dayfront.si?subject=Dayfront%20pilot&amp;body=Practice%20name%3A%0D%0ACity%20and%20state%3A%0D%0AChairs%3A%0D%0AWho%20works%20the%20front%20desk%3A%0D%0AWhat%20we%20need%20most%3A%0D%0A">Join the pilot<span class="visually-hidden"> (opens your email app)</span></a>
+        <a class="btn btn-quiet btn-lg" href="#how">See how it works<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <ul class="proof rise">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>The AI drafts, a person confirms</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Keeps working with the AI off</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Card numbers never by voice</li>
+      </ul>
+    </div>
+
+    <figure class="container hero-figure rise-late">
+      <div class="stage" role="img" aria-label="Illustration: in Dayfront’s chat, a spoken request drafts a booking for Maya Chen, a cleaning on Tuesday at 9:30, waiting for a person to confirm, next to the Today board. All names are made up.">
+
+        <div class="ill ill-chat" aria-hidden="true">
+          <div class="chat-head">
+            <svg class="mark mark-sm"><use href="#mark"/></svg>
+            <span class="chat-title">Chat</span>
+            <span class="chip chip-neutral"><span class="dot dot-amber"></span>Fictional data</span>
+          </div>
+          <div class="chat-log">
+            <div class="msg-user">
+              <p class="bubble">Book <span class="ent">Maya Chen</span> for a <span class="ent">cleaning</span> <span class="ent">Tuesday at 9:30</span>.</p>
+              <p class="msg-meta"><svg class="icon"><use href="#i-mic"/></svg>Spoken · 10:41 AM</p>
+            </div>
+            <div class="action-card">
+              <div class="ac-head">
+                <span class="eyebrow-mono">Proposed booking · 1 record</span>
+                <span class="chip chip-ring">One confirm</span>
+              </div>
+              <div class="ac-row">
+                <span class="ac-tile"><svg class="icon"><use href="#i-calendar-plus"/></svg></span>
+                <span class="ac-title">Book cleaning for Maya Chen</span>
+                <span class="chip chip-ready"><svg class="icon"><use href="#i-check"/></svg>Ready</span>
+              </div>
+              <dl class="ac-fields">
+                <div><dt>Patient</dt><dd>Maya Chen</dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>Visit</dt><dd>Cleaning, 60 min</dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>When</dt><dd>Tue, <span class="num">9:30–10:30 AM</span></dd><dd class="src-cell"><span class="src">heard</span></dd></div>
+                <div><dt>Chair</dt><dd>Op 2 with Jen Park, RDH</dd><dd class="src-cell"><span class="src src-computed">computed</span></dd></div>
+              </dl>
+              <p class="ac-check"><svg class="icon"><use href="#i-check"/></svg>Opening checked: Op 2 is free</p>
+              <div class="ac-actions">
+                <span class="fake-btn fake-primary">Confirm as Rosa D.</span>
+                <span class="fake-btn fake-secondary">Open form</span>
+                <span class="fake-btn fake-text">Discard</span>
+              </div>
+              <p class="ac-foot"><svg class="icon"><use href="#i-pending"/></svg><span>Proposed by the AI · checked by Dayfront · nothing is saved until you confirm</span></p>
+            </div>
+          </div>
+          <div class="composer">
+            <span class="composer-placeholder">Hold to speak, or type</span>
+            <span class="mic-btn"><svg class="icon"><use href="#i-mic"/></svg></span>
+          </div>
+        </div>
+
+        <div class="ill ill-board" aria-hidden="true">
+          <div class="board-head">
+            <span class="board-title">Today · Tue</span>
+            <span class="chip chip-live"><span class="dot dot-live"></span>Live</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <span class="kpi-label">Appointments</span>
+              <span class="kpi-num">8</span>
+              <span class="kpi-sub"><svg class="icon icon-accent"><use href="#i-check"/></svg>6 confirmed</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label">Collected today</span>
+              <span class="kpi-num">$1,240<span class="cents">.00</span></span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label"><span class="state-pill state-owed">Owed</span></span>
+              <span class="kpi-num">$3,180<span class="cents">.00</span></span>
+              <span class="kpi-sub">9 accounts</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi-label"><span class="state-pill state-credit">Credit</span></span>
+              <span class="kpi-num">$215<span class="cents">.00</span></span>
+              <span class="kpi-sub">1 account</span>
+            </div>
+          </div>
+          <ol class="appts">
+            <li class="appt is-done">
+              <span class="appt-time">8:00</span>
+              <span class="appt-main"><span class="appt-name">Samuel Osei</span><span class="appt-visit">Crown prep</span></span>
+              <span class="status status-done"><svg class="icon"><use href="#i-check"/></svg>Completed</span>
+            </li>
+            <li class="appt is-chair">
+              <span class="appt-time">9:00</span>
+              <span class="appt-main"><span class="appt-name">Leila Haddad</span><span class="appt-visit">Exam</span></span>
+              <span class="status status-chair"><span class="dot"></span>In chair</span>
+            </li>
+            <li class="appt">
+              <span class="appt-time">10:00</span>
+              <span class="appt-main"><span class="appt-name">Olivia Brennan <span class="alert-tag"><svg class="icon"><use href="#i-alert"/></svg>Allergy</span></span><span class="appt-visit">New patient exam</span></span>
+              <span class="status status-in"><span class="dot"></span>Checked in</span>
+            </li>
+            <li class="appt">
+              <span class="appt-time">11:00</span>
+              <span class="appt-main"><span class="appt-name">Rafael Moreno</span><span class="appt-visit">Cleaning</span></span>
+              <span class="status status-unconf"><svg class="icon"><use href="#i-alert-circle"/></svg>Unconfirmed</span>
+            </li>
+          </ol>
+          <div class="pending-strip">
+            <span class="pending-dot"></span>
+            <span class="pending-text"><span class="pending-label">Waiting for confirm:</span> <span class="pending-what">Book Maya Chen · Tue 9:30</span></span>
+          </div>
+        </div>
+
+      </div>
+      <figcaption class="figure-caption">Illustration. Every name is made up.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-alt section-problem" id="problem" aria-labelledby="problem-title">
+    <div class="container split">
+      <div class="split-head">
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem-title">When the front desk is you, between patients.</h2>
+        <p class="lead">In a practice with one to three chairs, the front-desk work doesn’t shrink with the team. It lands on whoever is free, and that’s often you.</p>
+      </div>
+      <ul class="pain-list">
+        <li class="pain">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <p><strong>The phone and the schedule.</strong> Calls come in while you’re with a patient. Tomorrow still has unconfirmed visits. A cancellation leaves a chair empty.</p>
+        </li>
+        <li class="pain">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-coin"/></svg></span>
+          <p><strong>Getting paid.</strong> Patients leave before anyone is sure what they owe. Credits sit on accounts and nobody notices.</p>
+        </li>
+        <li class="pain">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clipboard"/></svg></span>
+          <p><strong>Intake.</strong> New-patient details get typed in twice, and an allergy is easy to miss.</p>
+        </li>
+        <li class="pain">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sunset"/></svg></span>
+          <p><strong>The end of the day.</strong> You’re never quite sure the day’s money matches the bank.</p>
+        </li>
+        <li class="pain">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-wallet"/></svg></span>
+          <p><strong>The cost.</strong> A full-time front desk is a big expense for a small practice. Without one, the work falls to you.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-how" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title">Speak it. Confirm it. See it on the board.</h2>
+        <p class="lead">Dayfront has three ways in: Chat, Boards and Forms. They all work on the same records, so nothing falls out of sync.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-visual" aria-hidden="true">
+            <div class="mini-composer">
+              <span class="mini-mic"><svg class="icon"><use href="#i-mic"/></svg></span>
+              <span class="mini-transcript">Book Maya Chen for a cleaning Tuesday at 9:30.</span>
+            </div>
+          </div>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Say it or type it.</h3>
+          <p>Hold the mic button and talk, or type: “Book Maya Chen for a cleaning Tuesday at 9:30.” Dayfront only listens while you hold the button.</p>
+        </li>
+        <li class="step">
+          <div class="step-visual" aria-hidden="true">
+            <div class="mini-fields">
+              <div class="mini-field"><span class="mini-dt">Patient</span><span class="mini-dd">Maya Chen</span><span class="src">heard</span></div>
+              <div class="mini-field"><span class="mini-dt">Chair</span><span class="mini-dd">Op 2</span><span class="src src-computed">computed</span></div>
+            </div>
+          </div>
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Check the card.</h3>
+          <p>Dayfront drafts an action card that shows exactly what will change, and which of your words each value came from. Missing a date of birth? It asks instead of guessing. Two patients with the same name? It makes you pick.</p>
+        </li>
+        <li class="step">
+          <div class="step-visual" aria-hidden="true">
+            <div class="mini-booked">
+              <span class="mini-booked-time">9:30</span>
+              <span class="mini-booked-main"><span class="mini-booked-name">Maya Chen</span><span class="mini-booked-visit">Cleaning · Op 2</span></span>
+              <span class="mini-booked-by"><svg class="icon"><use href="#i-check"/></svg>Booked by Rosa D.</span>
+            </div>
+          </div>
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Confirm.</h3>
+          <p>Click Confirm, fix a value in place, open the full form, or discard the draft. Once you confirm, it’s on the schedule and the Today board with your name on it, no refresh needed.</p>
+        </li>
+      </ol>
+
+      <div class="try">
+        <p class="try-label" id="try-label">Try saying</p>
+        <ul class="try-chips" aria-labelledby="try-label">
+          <li>“Who owes over $500?”</li>
+          <li>“Add a penicillin allergy for Olivia Brennan.”</li>
+          <li>“Put Rafael Moreno on the ASAP list for mornings.”</li>
+          <li>“Check out Samuel Osei and collect $85 on the reader.”</li>
+          <li>“How’s today looking?”</li>
+        </ul>
+      </div>
+
+      <div class="covers">
+        <h3 class="sub-title">From the first call to the closed day</h3>
+        <ul class="covers-list">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Booking, moving and cancelling, plus ASAP, unscheduled and recare-due lists</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Confirmations and reminders by text and email, on a plan you set. Patients can confirm by replying C to the text.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>New patients and intake, entered once, with allergies and alerts up front</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Check-in, seating and checkout, with the visit’s charges</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Card payments on a reader at the desk or by payment link, plus cash and checks</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Insurance payments and write-offs, recorded by hand</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Credits, refunds, statements, and who owes what</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Lab cases, with a warning if one isn’t back before the visit</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>The daily close, with the cash count and the deposit</span></li>
+        </ul>
+      </div>
+
+      <div class="boards">
+        <div class="boards-head">
+          <h3 class="sub-title">Boards show the day at a glance</h3>
+          <p>Boards are live views of your records. They never keep a separate copy, and every change goes through a card or a form.</p>
+        </div>
+        <dl class="board-grid">
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>Today</dt><dd>chairs, money, and anything that needs attention</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>Schedule</dt><dd>every chair, by day or week</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>Patients</dt><dd>details, alerts and intake status</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>Ledger</dt><dd>every charge and payment, with a running balance</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-inbox"/></svg></span>Inbox</dt><dd>patient replies, waiting for a person</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>AR</dt><dd>who owes, who’s in credit, and for how long</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>Close</dt><dd>the day’s totals, open issues and the lock</dd></div>
+          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-doc-check"/></svg></span>Compliance</dt><dd>which outside services may receive patient data</dd></div>
+        </dl>
+        <p class="boards-note"><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span>A privacy mode hides visit reasons and other details when a screen faces the waiting room.</span></p>
+      </div>
+
+      <div class="forms">
+        <div class="forms-copy">
+          <h3 class="sub-title">Every record is also a form</h3>
+          <p>Prefer clicking? Every patient, appointment and payment opens as a form, and a card’s Open form button fills one in for you. Chat and forms go through the same checks, so use whichever suits the moment.</p>
+        </div>
+        <div class="mini-form" aria-hidden="true">
+          <div class="mf-head">
+            <span class="ac-tile"><svg class="icon"><use href="#i-calendar-plus"/></svg></span>
+            <span class="mf-titles"><span class="eyebrow-mono">Form · Appointment</span><span class="mf-title">Book cleaning for Maya Chen</span></span>
+          </div>
+          <div class="mf-grid">
+            <span class="mf-field"><span class="mf-label">Patient</span><span class="mf-input">Maya Chen</span></span>
+            <span class="mf-field"><span class="mf-label">Visit</span><span class="mf-input">Cleaning, 60 min</span></span>
+            <span class="mf-field"><span class="mf-label">When</span><span class="mf-input"><span>Tue, <span class="num">9:30–10:30 AM</span></span></span></span>
+            <span class="mf-field"><span class="mf-label">Chair</span><span class="mf-input">Op 2 with Jen Park, RDH</span></span>
+          </div>
+          <div class="mf-foot">
+            <span class="fake-btn fake-primary">Book</span>
+            <span class="fake-btn fake-text">Cancel</span>
+            <span class="mf-note">Same checks as a chat card</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt section-why" id="why" aria-labelledby="why-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Why Dayfront</p>
+        <h2 id="why-title">Strict where it matters.</h2>
+        <p class="lead">Dayfront is easy to talk to and strict about what it saves.</p>
+      </div>
+      <ul class="bento">
+        <li class="card card-wide">
+          <div class="card-body">
+            <span class="icon-tile icon-tile-accent" aria-hidden="true"><svg class="icon"><use href="#i-user-check"/></svg></span>
+            <h3>The AI drafts. A person confirms.</h3>
+            <p>The AI can only propose changes. Dayfront checks each one against your schedule, your rules and who is allowed to do what, then waits for someone to click Confirm. Saying “confirm” out loud doesn’t count. Every change carries the name of the person who confirmed it.</p>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <span class="flow-step"><span class="flow-dot flow-dot-dashed"></span>Proposed by the AI</span>
+            <svg class="icon flow-arrow"><use href="#i-arrow"/></svg>
+            <span class="flow-step"><span class="flow-dot"></span>Checked by Dayfront</span>
+            <svg class="icon flow-arrow"><use href="#i-arrow"/></svg>
+            <span class="flow-step flow-step-done"><svg class="icon"><use href="#i-check"/></svg>Confirmed by Rosa D.</span>
+          </div>
+        </li>
+        <li class="card">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-toggle"/></svg></span>
+          <h3>It keeps running with the AI off.</h3>
+          <p>If the AI is slow or down, your request opens as a filled-in form. The owner can switch the AI off at any time, and every task still runs on boards and forms. A day sheet you print each morning keeps the desk going if the internet drops.</p>
+        </li>
+        <li class="card">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-undo"/></svg></span>
+          <h3>Money that can’t be quietly changed.</h3>
+          <p>Money cards show the amount in digits next to what you said, and the balance before and after. Once posted, a charge or payment is never edited or deleted. Mistakes are fixed with a visible reversal. Refunds always need the owner and a fresh sign-in. A closed day stays closed unless the owner reopens it, and the reopening is recorded.</p>
+        </li>
+        <li class="card">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-mic-off"/></svg></span>
+          <h3>Card numbers never go through voice.</h3>
+          <p>Dayfront never asks for or accepts card numbers. Cards go through the reader at the desk, or through a payment page from the card processor that the patient opens on their own phone. The mic switches off while a payment screen is open, and a number read out or typed by mistake is blocked and removed.</p>
+        </li>
+        <li class="card">
+          <span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span>
+          <h3>One place for the front desk and the money.</h3>
+          <p>The schedule, patients, payments and balances share one set of records. The balance on the chart, on the statement and on the Today board is the same number, and it’s always owed, zero or credit. Ask “who owes over $500?” and the answer comes straight from your records, not from the AI’s own words.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-who" id="who" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow">Who it’s for</p>
+        <h2 id="who-title">For practices where the front desk is one person, or nobody.</h2>
+        <p class="lead">Dayfront is built for US dental practices with one to three chairs, run by an owner-dentist.</p>
+      </div>
+      <ul class="who-grid">
+        <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span><p>You own the practice, treat every patient, and cover the desk in between.</p></li>
+        <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-headset"/></svg></span><p>You have one person at the front desk, part-time help, or no one.</p></li>
+        <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span><p>You’re opening a new practice and setting up the front desk from scratch.</p></li>
+        <li class="who-item"><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-user-minus"/></svg></span><p>You’ve lost front-desk staff, and the work has landed on you.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt section-pilot" id="pilot" aria-labelledby="pilot-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The pilot</p>
+        <h2 id="pilot-title">Join the pilot. Start with made-up patients.</h2>
+        <p class="lead">Dayfront is in a pilot with invited practices. Pilot practices use it early, while it’s still being built, and help decide what comes next.</p>
+      </div>
+      <ol class="timeline">
+        <li class="tl-step">
+          <span class="tl-num" aria-hidden="true">1</span>
+          <h3>Tell us about your practice.</h3>
+          <p>How your front desk runs today: who answers the phone, how you collect, and how you close the day.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num" aria-hidden="true">2</span>
+          <h3>Try it with made-up patients.</h3>
+          <p>We set up your own practice space, filled with realistic made-up patients, visits and balances. Your team works through everyday tasks on your own front-desk computer and tells us what’s missing or in the way. No real patient information goes in at this stage, not even a name.</p>
+        </li>
+        <li class="tl-step">
+          <span class="tl-num" aria-hidden="true">3</span>
+          <h3>Real patients only when everything is in place.</h3>
+          <p>Real patient records come later. They go in only once the production setup is ready and the agreements that patient data requires are signed, including a business associate agreement (BAA) for every outside service that would handle it. Dayfront is built to refuse real patient data until then, and to send it only to services covered by a BAA.</p>
+        </li>
+      </ol>
+      <p class="note"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span>Each practice has its own separate space in Dayfront. Records never cross between practices.</span></p>
+    </div>
+  </section>
+
+  <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+    <div class="container split">
+      <div class="split-head">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Questions, answered</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq">
+          <summary>Do we have to talk to it?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>No, voice is optional. Anything you can say, you can type, every task also has a form, and the whole app works by keyboard. Voice can be turned off for anyone who’d rather not use it.</p>
+        </details>
+        <details class="faq">
+          <summary>Is it listening all the time?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>No. Dayfront only hears you while you hold the mic button. There’s no wake word, it doesn’t record patients or phone calls, and it never reads patient details aloud. By default, the audio is deleted as soon as the text is final.</p>
+        </details>
+        <details class="faq">
+          <summary>Can the AI change our records on its own?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>No, it can only propose. A person on your team confirms every change, and Dayfront records who it was. Answers about patients and money come straight from your records, and a patient’s email or text reply is never used to draft a change.</p>
+        </details>
+        <details class="faq">
+          <summary>What if the AI or the internet goes down?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>Without the AI, Dayfront still runs every task through boards and forms. For an internet outage, print the morning day sheet. It lists the day’s schedule with phone numbers, alerts and balances, plus pages to log what happens so it can be entered later.</p>
+        </details>
+        <details class="faq">
+          <summary>What doesn’t Dayfront do yet?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+          <p>It runs the front desk and the money. Clinical charting and X-rays stay in the software you use now, and Dayfront doesn’t connect to it: your team charts there as usual and enters the visit’s charges in Dayfront at checkout. It doesn’t send insurance claims or check eligibility (insurance payments are recorded by hand). It doesn’t offer online booking or forms for patients, and it doesn’t answer the phone. It runs in a web browser on your front-desk computer, in English, for one location per practice.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-join" id="join" aria-labelledby="join-title">
+    <div class="container">
+      <div class="cta-panel">
+        <svg class="mark mark-lg" aria-hidden="true"><use href="#mark"/></svg>
+        <h2 id="join-title">Bring Dayfront to your front desk.</h2>
+        <p class="cta-body">The pilot is by invitation. Send us a short note about your practice: how many chairs, who works the front desk, and what you’d hand off first.</p>
+        <p class="cta-optional">Not sure yet? Just tell us what your front desk needs most. One line is enough.</p>
+        <a class="btn btn-primary btn-lg" href="mailto:pilot@dayfront.si?subject=Dayfront%20pilot&amp;body=Practice%20name%3A%0D%0ACity%20and%20state%3A%0D%0AChairs%3A%0D%0AWho%20works%20the%20front%20desk%3A%0D%0AWhat%20we%20need%20most%3A%0D%0A">Join the pilot<span class="visually-hidden"> (opens your email app)</span></a>
+        <p class="cta-small">Or write to <a href="mailto:pilot@dayfront.si">pilot@dayfront.si</a>. Please don’t include any patient information.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><svg class="mark mark-sm" aria-hidden="true"><use href="#mark"/></svg><span>© 2026 Dayfront · Now piloting with invited practices</span></p>
+    <p class="footer-meta">Product illustrations use made-up patients. · <a href="mailto:pilot@dayfront.si">pilot@dayfront.si</a></p>
+  </div>
+</footer>
+</body>
+</html>
