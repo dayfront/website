@@ -4,7 +4,7 @@ The one-page marketing site for **Dayfront** at https://dayfront.si (apex and ww
 Dayfront to small dental practices (1–3 chairs, owner-dentist, little or no front-desk staff) and
 asks them to join the pilot by email.
 
-**Status: draft for the owner's review.** Nothing here is published, pushed or deployed.
+**Status: published** at https://dayfront.si through GitHub Pages (the `CNAME` file names the domain), on the owner's go-ahead of 2026-11-30.
 
 ## Files
 
