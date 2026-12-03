@@ -58,7 +58,7 @@
   --line: rgba(17, 24, 28, .09);
   --line-strong: rgba(17, 24, 28, .16);
   --dots: rgba(17, 24, 28, .09);
-  --header-bg: rgba(252, 252, 253, .72);
+  --header-bg: rgba(252, 252, 253, .82);
   --glass: rgba(255, 255, 255, .66);
   --glass-2: rgba(226, 244, 240, .5);
   --glass-edge: rgba(255, 255, 255, .9);
@@ -138,7 +138,7 @@
     --line: rgba(255, 255, 255, .08);
     --line-strong: rgba(255, 255, 255, .15);
     --dots: rgba(255, 255, 255, .06);
-    --header-bg: rgba(20, 25, 28, .72);
+    --header-bg: rgba(20, 25, 28, .8);
     --glass: rgba(255, 255, 255, .045);
     --glass-2: rgba(255, 255, 255, .015);
     --glass-edge: rgba(255, 255, 255, .09);
@@ -555,11 +555,40 @@ main:focus {
   margin-top: 8px;
 }
 
-/* Phones: three links fit on one row */
-@media (max-width: 29.99em) {
-  .nav-strip li:nth-child(2),
-  .nav-strip li:nth-child(3) {
-    display: none;
+/* One row of all five links that scrolls sideways when it runs out of room; the padding keeps the
+   focus ring inside the scroller and the negative margin keeps the layout as it was */
+.nav-strip ul {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  margin-block: -6px;
+  padding: 6px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-strip ul::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-strip li {
+  flex: none;
+}
+
+/* centred while the links fit, from the start once they scroll */
+.nav-strip li:first-child {
+  margin-left: auto;
+}
+
+.nav-strip li:last-child {
+  margin-right: auto;
+}
+
+/* Below 544 px the row runs past the edge, which fades to say so */
+@media (max-width: 33.99em) {
+  .nav-strip ul {
+    padding-right: 48px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
   }
 }
 
@@ -1349,7 +1378,8 @@ h1 {
 }
 
 /* Visit progress, as on the product's Today board: 41 of 60 minutes */
-.appt.is-chair::before {
+.appt.is-chair::before,
+.tv-row.is-chair::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -1373,7 +1403,8 @@ h1 {
   white-space: nowrap;
 }
 
-.appt > * {
+.appt > *,
+.tv-row > * {
   position: relative;
 }
 
@@ -1547,7 +1578,7 @@ h1 {
     radial-gradient(55% 45% at 100% 0, rgba(94, 234, 212, .13), transparent 70%),
     radial-gradient(50% 50% at 0 100%, rgba(14, 111, 104, .28), transparent 72%),
     var(--slab-dark);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--slab-dark-edge), 0 40px 80px -40px rgba(14, 17, 19, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--slab-dark-edge), 0 24px 48px -36px rgba(14, 17, 19, .3);
 }
 
 .section-head {
@@ -1564,14 +1595,15 @@ h1 {
   text-wrap: balance;
 }
 
+/* Section labels take the shape of the product's source tags (heard, inferred, computed) */
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  height: 28px;
-  padding: 0 12px 0 10px;
+  gap: 8px;
+  height: 26px;
+  padding: 0 10px 0 9px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--card);
   color: var(--text-2);
   font-family: var(--mono);
@@ -1654,8 +1686,8 @@ h2 {
   height: 22px;
 }
 
+/* the accent marks Dayfront's answers; the problems keep neutral tiles */
 .icon-tile-accent,
-.pain .icon-tile,
 .who-item .icon-tile {
   border-color: transparent;
   background: var(--accent-soft);
@@ -1790,7 +1822,7 @@ h2 {
   align-self: flex-start;
   margin: 24px 18px 0;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent-soft);
   color: var(--accent);
   font-family: var(--mono);
@@ -2112,30 +2144,32 @@ h2 {
 }
 
 .tv-row {
+  position: relative;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   height: 42px;
   padding: 0 10px 0 12px;
+  overflow: hidden;
   border-radius: 12px;
   background: var(--floating);
   box-shadow: var(--sh-chip);
 }
 
-.tv-bar {
-  width: 70%;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--o-07);
+.tv-visit {
+  overflow: hidden;
+  color: var(--text-1);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
-.tv-row:nth-child(2) .tv-bar {
-  width: 52%;
-}
-
-.tv-row:nth-child(3) .tv-bar {
-  width: 62%;
+.tv-meta {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: 11.5px;
 }
 
 .boards-note {
@@ -2153,15 +2187,27 @@ h2 {
   color: var(--text-3);
 }
 
-/* Phones: each board is a compact row, icon beside its name */
+/* Phones: one card with a row per board, icon beside its name */
 @media (max-width: 33.99em) {
   .board-grid {
-    gap: 10px;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--sh-card);
   }
 
   .board-item {
     padding: 14px 16px;
-    border-radius: 18px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .board-item + .board-item {
+    border-top: 1px solid var(--line);
   }
 
   .board-item dt {
@@ -2183,6 +2229,33 @@ h2 {
 
   .board-item dd {
     margin: 2px 0 0 48px;
+  }
+
+  .today-viz {
+    display: grid;
+    gap: 6px;
+    margin: 12px 0 4px -48px;
+  }
+
+  .tv-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 0 8px 0 10px;
+  }
+
+  .tv-meta {
+    display: none;
+  }
+}
+
+/* The narrowest phones drop the times so the visit names stay whole */
+@media (max-width: 23.49em) {
+  .tv-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tv-time {
+    display: none;
   }
 }
 
@@ -2251,7 +2324,7 @@ h2 {
   border: 1px solid transparent;
   border-radius: 22px;
   background: var(--raised);
-  box-shadow: 0 0 0 10px var(--bezel), var(--sh-float);
+  box-shadow: 0 0 0 10px var(--bezel), var(--sh-lift);
   color: var(--text-1);
   font-size: 13px;
   line-height: 20px;
@@ -2751,7 +2824,7 @@ h2 {
   padding: clamp(56px, 8vw, 112px) clamp(22px, 6vw, 80px);
   border-radius: clamp(28px, 3vw, 40px);
   background: var(--slab-dark);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--slab-dark-edge), 0 40px 80px -40px rgba(14, 17, 19, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--slab-dark-edge), 0 24px 48px -36px rgba(14, 17, 19, .3);
   text-align: center;
 }
 
