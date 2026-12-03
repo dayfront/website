@@ -82,6 +82,17 @@
   </div>
 </header>
 
+<!-- Below 960 px the sticky header keeps only the name and the button; the same links sit here and scroll away. Only one of the two navs is ever displayed. -->
+<nav class="nav-strip" aria-label="Main">
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#why">Why Dayfront</a></li>
+    <li><a href="#who">Who it’s for</a></li>
+    <li><a href="#pilot">The pilot</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
 <main id="main" tabindex="-1">
 
   <section class="hero" aria-labelledby="hero-title">
@@ -205,7 +216,7 @@
     </figure>
   </section>
 
-  <section class="section section-alt section-problem" id="problem" aria-labelledby="problem-title">
+  <section class="section section-problem" id="problem" aria-labelledby="problem-title">
     <div class="container split">
       <div class="split-head">
         <p class="eyebrow">The problem</p>
@@ -237,7 +248,7 @@
     </div>
   </section>
 
-  <section class="section section-how" id="how" aria-labelledby="how-title">
+  <section class="section slab slab-tint section-how" id="how" aria-labelledby="how-title">
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">How it works</p>
@@ -295,9 +306,9 @@
     </div>
   </section>
 
-  <section class="section section-alt section-covers" id="covers" aria-labelledby="covers-title">
+  <section class="section section-covers" id="covers" aria-labelledby="covers-title">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head wide">
         <p class="eyebrow">What it covers</p>
         <h2 id="covers-title">From the first call to the closed day.</h2>
         <p class="lead">The front-desk work of a small practice, and the money that goes with it, in one set of records.</p>
@@ -323,10 +334,14 @@
           <p>Boards are live views of your records. They never keep a separate copy, and every change your team makes goes through a card or a form.</p>
         </div>
         <dl class="board-grid">
-          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>Today</dt><dd>chairs, money, and anything that needs attention</dd></div>
+          <div class="board-item board-today"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg></span>Today</dt><dd>chairs, money, and anything that needs attention<span class="today-viz" aria-hidden="true">
+            <span class="tv-row"><span class="tv-time">8:00</span><span class="tv-bar"></span><span class="status status-done"><svg class="icon"><use href="#i-check"/></svg>Completed</span></span>
+            <span class="tv-row is-chair"><span class="tv-time">10:00</span><span class="tv-bar"></span><span class="status status-chair"><span class="dot"></span>In chair</span></span>
+            <span class="tv-row"><span class="tv-time">11:00</span><span class="tv-bar"></span><span class="status status-in"><span class="dot"></span>Checked in</span></span>
+          </span></dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-calendar"/></svg></span>Schedule</dt><dd>every chair, by day or week</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-users"/></svg></span>Patients</dt><dd>details, alerts and intake status</dd></div>
-          <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>Ledger</dt><dd>every charge, payment and refund posted, with totals that match the day sheet</dd></div>
+          <div class="board-item board-wide"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-list"/></svg></span>Ledger</dt><dd>every charge, payment and refund posted, with totals that match the day sheet</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-inbox"/></svg></span>Inbox</dt><dd>patient replies, waiting for a person</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>AR</dt><dd>who owes, who’s in credit, and for how long</dd></div>
           <div class="board-item"><dt><span class="icon-tile" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>Close</dt><dd>the day’s totals, open issues and the lock</dd></div>
@@ -361,9 +376,9 @@
     </div>
   </section>
 
-  <section class="section section-why" id="why" aria-labelledby="why-title">
+  <section class="section slab slab-dark section-why" id="why" aria-labelledby="why-title">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head wide">
         <p class="eyebrow">Why Dayfront</p>
         <h2 id="why-title">Strict where it matters.</h2>
         <p class="lead">Dayfront is easy to talk to and strict about what it saves.</p>
@@ -407,7 +422,7 @@
     </div>
   </section>
 
-  <section class="section section-alt section-who" id="who" aria-labelledby="who-title">
+  <section class="section section-who" id="who" aria-labelledby="who-title">
     <div class="container">
       <div class="section-head center">
         <p class="eyebrow">Who it’s for</p>
@@ -423,9 +438,9 @@
     </div>
   </section>
 
-  <section class="section section-pilot" id="pilot" aria-labelledby="pilot-title">
+  <section class="section slab slab-tint section-pilot" id="pilot" aria-labelledby="pilot-title">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head wide">
         <p class="eyebrow">The pilot</p>
         <h2 id="pilot-title">Join the pilot. Start with made-up patients.</h2>
         <p class="lead">Dayfront is in a pilot with invited practices. Pilot practices use it early, while it’s still being built, and help decide what comes next.</p>
@@ -454,7 +469,7 @@
     </div>
   </section>
 
-  <section class="section section-alt section-faq" id="faq" aria-labelledby="faq-title">
+  <section class="section section-faq" id="faq" aria-labelledby="faq-title">
     <div class="container split">
       <div class="split-head">
         <p class="eyebrow">FAQ</p>
