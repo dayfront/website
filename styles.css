@@ -583,10 +583,12 @@ main:focus {
   margin-right: auto;
 }
 
-/* Below 544 px the row runs past the edge, which fades to say so */
+/* Below 544 px the row runs past the edge, which fades to say so; the scroll padding brings a
+   focused link fully out of the fade */
 @media (max-width: 33.99em) {
   .nav-strip ul {
     padding-right: 48px;
+    scroll-padding-inline: var(--gutter) 64px;
     -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
     mask-image: linear-gradient(90deg, #000 calc(100% - 48px), transparent);
   }
