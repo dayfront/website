@@ -713,9 +713,10 @@ h1 {
   pointer-events: none;
 }
 
+/* text-2: the caption sits in the stage's shadow, where text-3 falls below 4.5:1 */
 .figure-caption {
   margin-top: 20px;
-  color: var(--text-3);
+  color: var(--text-2);
   font-size: .875rem;
   text-align: center;
 }
