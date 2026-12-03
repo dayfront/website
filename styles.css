@@ -46,6 +46,9 @@
   --mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --gutter: clamp(20px, 5vw, 40px);
   --slab-gap: clamp(8px, 1.8vw, 24px);
+  --hero-top: clamp(28px, 5vw, 72px);
+  /* centre of the "Now piloting" pill: header 10 + 56, link strip 8 + 36, hero padding, half the pill 17 */
+  --ring-y: calc(127px + var(--hero-top));
   --ease: cubic-bezier(.2, .7, .2, 1);
 
   --page: #FCFCFD;
@@ -282,12 +285,12 @@ body::before {
     radial-gradient(60% 52% at 50% 52%, var(--teal-glow), transparent 74%);
 }
 
-/* centred on the "Now piloting" pill, which sits about 160 px down at every width */
+/* centred on the "Now piloting" pill (--ring-y) */
 body::after {
   height: 980px;
-  background: repeating-radial-gradient(circle at 50% 160px, transparent 0 69px, var(--ring) 70px, transparent 71px);
-  -webkit-mask-image: radial-gradient(min(720px, 90vw) 560px at 50% 160px, #000 20%, transparent 100%);
-  mask-image: radial-gradient(min(720px, 90vw) 560px at 50% 160px, #000 20%, transparent 100%);
+  background: repeating-radial-gradient(circle at 50% var(--ring-y), transparent 0 69px, var(--ring) 70px, transparent 71px);
+  -webkit-mask-image: radial-gradient(min(720px, 90vw) 560px at 50% var(--ring-y), #000 20%, transparent 100%);
+  mask-image: radial-gradient(min(720px, 90vw) 560px at 50% var(--ring-y), #000 20%, transparent 100%);
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure {
@@ -396,6 +399,10 @@ main:focus {
   font-family: var(--mono);
   font-size: .92em;
   font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 /* ---------- Buttons ---------- */
@@ -557,6 +564,11 @@ main:focus {
 }
 
 @media (min-width: 60em) {
+  :root {
+    /* no link strip; the bar is 60 px */
+    --ring-y: calc(87px + var(--hero-top));
+  }
+
   html {
     scroll-padding-top: 96px;
   }
@@ -588,15 +600,15 @@ main:focus {
   /* hidden first, for browsers without clip; nothing inside the hero is sticky */
   overflow: hidden;
   overflow: clip;
-  padding-top: clamp(28px, 5vw, 72px);
+  padding-top: var(--hero-top);
   /* room for the product's shadow to fade out before the clip */
   padding-bottom: clamp(64px, 8vw, 120px);
 }
 
 /* Short desktop screens (1280x720, 1366x768): bring the product visual up into the first screen */
 @media (min-width: 60em) and (max-height: 820px) {
-  .hero {
-    padding-top: 32px;
+  :root {
+    --hero-top: 32px;
   }
 
   .hero h1 {
@@ -1596,7 +1608,8 @@ h2 {
   text-wrap: pretty;
 }
 
-/* Wide screens: the heading on the left, its lead on the right, on a shared baseline */
+/* Wide screens: the heading on the left, its lead on the right at its foot; the heading stays
+   under its label even when the lead runs taller */
 @media (min-width: 64em) {
   .section-head.wide {
     display: grid;
@@ -1612,6 +1625,7 @@ h2 {
 
   .section-head.wide h2 {
     grid-column: 1;
+    align-self: start;
   }
 
   .section-head.wide .lead {
@@ -2471,6 +2485,18 @@ h2 {
   }
 }
 
+/* where the feature tile is narrowest, compact steps keep one row */
+@media (min-width: 72em) and (max-width: 79.99em) {
+  .card-wide .flow {
+    gap: 8px;
+  }
+
+  .card-wide .flow-step {
+    padding: 0 12px;
+    font-size: .8125rem;
+  }
+}
+
 /* ---------- Who it's for ---------- */
 .who-grid {
   display: grid;
@@ -2846,6 +2872,13 @@ h2 {
     align-items: flex-start;
   }
 
+  .card {
+    padding: 22px;
+  }
+}
+
+/* The three Why steps stack until they fit on one row, so no arrow hangs at a row's end */
+@media (max-width: 51.99em) {
   .flow {
     flex-direction: column;
     align-items: flex-start;
@@ -2855,10 +2888,6 @@ h2 {
   .flow-arrow {
     margin-left: 18px;
     transform: rotate(90deg);
-  }
-
-  .card {
-    padding: 22px;
   }
 }
 
@@ -2954,7 +2983,7 @@ h2 {
     .stage {
       animation: settle linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 100%;
+      animation-range: entry 0% entry 60%;
     }
 
     .section-head,
@@ -2974,7 +3003,7 @@ h2 {
     .cta-panel > * {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 220px;
+      animation-range: entry 0% entry 120px;
     }
 
     /* fades without moving, so its hover lift still works */
@@ -2991,7 +3020,7 @@ h2 {
 
     @keyframes settle {
       from {
-        transform: perspective(1600px) rotateX(var(--lean, 14deg)) scale(.94);
+        transform: perspective(1600px) rotateX(var(--lean, 6deg)) scale(.98);
       }
 
       to {
@@ -3002,7 +3031,7 @@ h2 {
     @keyframes reveal {
       from {
         opacity: 0;
-        translate: 0 36px;
+        translate: 0 16px;
       }
 
       to {
@@ -3021,7 +3050,7 @@ h2 {
 
 @media (max-width: 55.99em) {
   .stage {
-    --lean: 8deg;
+    --lean: 4deg;
   }
 }
 
