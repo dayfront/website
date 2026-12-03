@@ -1373,7 +1373,8 @@ h1 {
 }
 
 .appt.is-chair .appt-time,
-.appt.is-chair .appt-visit {
+.appt.is-chair .appt-visit,
+.tv-row.is-chair .tv-time {
   color: var(--text-2);
 }
 
