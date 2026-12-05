@@ -430,7 +430,11 @@ main:focus {
   color: var(--text-1);
 }
 
-.header-cta {
+/* Sign in (the practice app) and Join the pilot, at the end of the first row */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   margin-left: auto;
 }
 
@@ -439,6 +443,52 @@ main:focus {
   .site-nav li:nth-child(2),
   .site-nav li:nth-child(3) {
     display: none;
+  }
+
+  /* Sign in drops its frame so the name and both buttons share the first row */
+  .header-inner {
+    column-gap: 10px;
+  }
+
+  /* wide enough for Sign in's focus ring */
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-signin {
+    padding: 0 8px;
+    background: none;
+    box-shadow: none;
+  }
+
+  .header-signin:hover {
+    background: var(--o-05);
+    box-shadow: none;
+  }
+}
+
+/* Below 368 px the mark gives way to the name; below 336 px only the mark fits, and the name
+   stays for screen readers */
+@media (max-width: 22.99em) {
+  .wordmark .mark {
+    display: none;
+  }
+}
+
+@media (max-width: 20.99em) {
+  .wordmark .mark {
+    display: block;
+  }
+
+  .wordmark span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -474,7 +524,7 @@ main:focus {
     padding: 0 12px;
   }
 
-  .header-cta {
+  .header-actions {
     margin-left: 12px;
   }
 }
