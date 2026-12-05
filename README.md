@@ -57,8 +57,10 @@ The copy was written from the PRD (`docs/PRD.md` in the Dayfront monorepo) and m
 these lines when it is edited:
 
 - Dayfront is **in a pilot**. No compliance claims or badges, no "we sign a BAA", no prices or
-  trials, no self-serve sign-up, and no link to or mention of the app (app.dayfront.si is a test
-  system with fictional data only).
+  trials, and no self-serve sign-up. The app (app.dayfront.si, a test system with fictional data
+  only) appears once: the header's "Sign in" link to https://app.dayfront.si/sign-in, which the
+  owner asked for on 2026-12-04 so people in the pilot can get from the page to the app. The
+  copy says nothing else about it.
 - Nothing outside Phase 1: one location per practice, no AI phone agent, no insurance claims or
   eligibility, no clinical charting, no patient-facing pages, no phone app. No roadmap wording
   either: the FAQ asks "What doesn't Dayfront do?", not "… yet?", because later phases are only
@@ -89,13 +91,16 @@ these lines when it is edited:
   Geist Mono section labels shaped like the product's heard / inferred / computed source tags.
 - Responsive from 360 px to wide screens with no horizontal scroll. The hero illustration shows
   the chat panel over the Today board from 896 px up and stacks below that.
-- The header is a floating glass bar, sticky at every width. From 960 px it holds the five links;
-  below that it keeps only the name and the Join button, and the links sit in a strip just under
-  it that scrolls away. That strip is a second `<nav aria-label="Main">`; CSS displays exactly one
-  of the two at any width, so assistive technology only ever finds one. The strip keeps all five
-  links in one row; below 544 px the row scrolls sideways and fades at its right edge, and a
-  focused link is scrolled fully into view. A page-coloured band covers the 10 px above the
-  floating bar so nothing scrolls into view through it.
+- The header is a floating glass bar, sticky at every width. It ends with "Sign in", a quiet
+  outlined button, beside "Join the pilot"; below 480 px Sign in drops its outline to fit, below
+  384 px the name shows without the mark, and below 352 px the mark shows without the name (the
+  name stays for screen readers). From 960 px the bar also holds the five links; below that the
+  links sit in a strip just under it that scrolls away. That strip is a second
+  `<nav aria-label="Main">`; CSS displays exactly one of the two at any width, so assistive
+  technology only ever finds one. The strip keeps all five links in one row; below 544 px the row
+  scrolls sideways and fades at its right edge, and a focused link is scrolled fully into view. A
+  page-coloured band covers the 10 px above the floating bar so nothing scrolls into view
+  through it.
 - WCAG 2.2 AA: one `h1`, landmarks, a skip link, visible focus rings, text contrast of at least
   4.5:1 in both themes, a text alternative on the illustration, and keyboard-operable FAQ
   (`<details>`). Lists styled without bullets carry `role="list"` so VoiceOver still announces

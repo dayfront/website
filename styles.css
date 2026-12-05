@@ -516,8 +516,66 @@ main:focus {
   text-decoration: none;
 }
 
-.header-cta {
+/* Sign in (the practice app) and Join the pilot, at the end of the bar */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin-left: auto;
+}
+
+.header-signin {
+  padding: 0 15px;
+}
+
+/* Phones: Sign in drops its outline so the name and both actions share the bar */
+@media (max-width: 29.99em) {
+  .header-inner {
+    gap: 4px;
+  }
+
+  /* wide enough for Sign in's focus ring */
+  .header-actions {
+    gap: 5px;
+  }
+
+  .header-signin {
+    padding: 0 8px;
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .header-signin:hover {
+    border-color: transparent;
+    background: var(--o-05);
+  }
+}
+
+/* Below 384 px the mark gives way to the name; below 352 px only the mark fits, and the name
+   stays for screen readers */
+@media (max-width: 23.99em) {
+  .wordmark .mark {
+    display: none;
+  }
+}
+
+@media (max-width: 21.99em) {
+  .wordmark .mark {
+    display: block;
+  }
+
+  .wordmark span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .site-nav {
@@ -615,9 +673,10 @@ main:focus {
     display: block;
   }
 
-  .header-cta {
+  /* the margin keeps FAQ clear of Sign in where the links cannot be centred (960 to 1060 px) */
+  .header-actions {
     justify-self: end;
-    margin-left: 0;
+    margin-left: 16px;
   }
 
   .nav-strip {
